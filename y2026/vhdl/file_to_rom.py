@@ -20,7 +20,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.types.all;
 
-package day01_rom is
+package {args.entity} is
     constant input_length : integer := {len(data)};
 
     subtype input_type is input_t(0 to input_length - 1);
@@ -28,7 +28,7 @@ package day01_rom is
     signal input_data : input_type := (
 {initializer}
     );
-end package day01_rom;
+end package {args.entity};
 """
 
 Path(args.output).write_text(vhdl, encoding="utf-8")
