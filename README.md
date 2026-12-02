@@ -3,6 +3,7 @@
 | Day | | 1. Star | 2. Star |
 | ---: | :--- | :--- | :--- |
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day01.vhdl#L72) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day01.vhdl#L76) |
+| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day02.vhdl#L28) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day02.vhdl#L55) |
 
 
 ## [Advent of Code 2025](https://adventofcode.com/2025/)
