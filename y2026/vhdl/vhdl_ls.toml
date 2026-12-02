@@ -1,0 +1,7 @@
+standard = "2019"
+
+[libraries]
+
+lib.files = [
+    "*.vhdl"
+]

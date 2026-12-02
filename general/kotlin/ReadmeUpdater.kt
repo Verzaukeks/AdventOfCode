@@ -5,6 +5,7 @@ enum class Language(val logo: String, val getFile: (String) -> String, val metho
     HASKELL("https://www.haskell.org/img/favicon.ico", { "haskell/day$it.hs" }, "a1 :: IO" to "a2 :: IO"),
     NASM("https://nasm.us/images/nasm.png", { "nasm/day$it.asm" }, "a1:" to "a2:"),
     LUA("https://www.lua.org/images/logo.gif", { "lua/day$it.lua" }, "function a1" to "function a2"),
+    VHDL("general/vhdl.png", { "vhdl/day$it.vhdl" }, "result_a1 <=" to "result_a2 <="),
 }
 
 private val yFolder = File(".").listFiles()!!.sortedBy { it.name }.last { it.isDirectory && it.name.startsWith("y") }
