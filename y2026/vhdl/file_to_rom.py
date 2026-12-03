@@ -11,7 +11,7 @@ args = parser.parse_args()
 data = Path(args.input).read_bytes()
 # entries = [f'        {index} => x"{byte:02X}"' for index, byte in enumerate(data)]
 # entries.append('        others => x"00"')
-entries = [f'x"{byte:02X}"' for index, byte in enumerate(data)]
+entries = [f'x"{byte:02X}"' for byte in data]
 initializer = ",".join(entries)
 
 
@@ -22,6 +22,7 @@ use work.types.all;
 
 package {args.entity} is
     constant input_length : integer := {len(data)};
+    constant input_line_length : integer := {data.index(10)};
 
     subtype input_type is input_t(0 to input_length - 1);
 
