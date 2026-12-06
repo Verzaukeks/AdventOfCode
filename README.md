@@ -6,6 +6,7 @@
 | 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day02.vhdl#L28) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day02.vhdl#L55) |
 | 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day03.vhdl#L25) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day03.vhdl#L48) |
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day04.vhdl#L137) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day04.vhdl#L205) |
+| 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day05.vhdl#L84) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day05.vhdl#L151) |
 
 
 ## [Advent of Code 2025](https://adventofcode.com/2025/)
