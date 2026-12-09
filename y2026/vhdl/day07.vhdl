@@ -219,21 +219,11 @@ begin
             end loop;
         end loop;
 
-        -- print
+        -- print result_a1 <=
         word := "SHOVEL";
         word_i := get_id_of_word(words, word);
 
         write(output_line, string'("Result (a1): "));
-        write(output_line, nx(word_i));
-        write(output_line, string'(","));
-        write(output_line, ny(word_i));
-        writeline(output, output_line);
-
-        -- result_a2 <=
-        word := ("TVT", others => ' ');
-        word_i := get_id_of_word(words, word);
-
-        write(output_line, string'("Result (a2): "));
         write(output_line, nx(word_i));
         write(output_line, string'(","));
         write(output_line, ny(word_i));

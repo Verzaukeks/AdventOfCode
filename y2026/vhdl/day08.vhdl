@@ -57,17 +57,6 @@ begin
         write(output_line, generation(password_start to (password_start + password_length - 1)));
         writeline(output, output_line);
 
-        -- result_a2 <=
-        write(output_line, string'("Result (a2): "));
-        --for j in 1 to password_length loop
-        --    i := 100000000000000 + password_start + j;
-        --    while i > seed_length loop
-        --        i := ...;
-        --    end loop;
-        --    write(output_line, generation(i));
-        --end loop;
-        writeline(output, output_line);
-
         finish;
     end process;
 end architecture sim;
