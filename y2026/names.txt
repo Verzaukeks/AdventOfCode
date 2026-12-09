@@ -6,3 +6,4 @@ Rhythmic Factory
 Obscured Airfield
 Lava Flows
 Word Pass
+Peaceful Parlor

@@ -29,6 +29,10 @@ package utils is
         words : words_t;
         word  : string (1 to 6)
     ) return integer;
+
+    function unsigned_to_dec_string(
+        value : unsigned
+    ) return string;
 end package utils;
 
 package body utils is
@@ -101,4 +105,24 @@ package body utils is
         end loop;
         return -1;
     end function get_id_of_word;
+
+    function unsigned_to_dec_string(
+        value : unsigned
+    ) return string is
+        variable n      : unsigned(value'range) := value;
+        variable result : string(1 to 20)       := (others => ' ');
+        variable digits : integer               := 0;
+    begin
+        if n = 0 then
+            return "0";
+        end if;
+
+        while n /= 0 loop
+            result(result'high - digits) := character'val(character'pos('0') + to_integer(n mod 10));
+            n := n / 10;
+            digits := digits + 1;
+        end loop;
+
+        return result(result'high - digits + 1 to result'high);
+    end function unsigned_to_dec_string;
 end package body utils;
