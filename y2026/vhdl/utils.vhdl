@@ -19,6 +19,16 @@ package utils is
         list : list_t;
         num  : integer
     ) return boolean;
+
+    function words_insert(
+        words : words_t;
+        word  : string (1 to 6)
+    ) return words_t;
+
+    function get_id_of_word(
+        words : words_t;
+        word  : string (1 to 6)
+    ) return integer;
 end package utils;
 
 package body utils is
@@ -63,4 +73,32 @@ package body utils is
         end loop;
         return false;
     end function does_list_contain;
+
+    function words_insert(
+        words : words_t;
+        word  : string (1 to 6)
+    ) return words_t is
+        variable result : words_t := words;
+    begin
+        if get_id_of_word(result, word) = -1 then
+            result.data(result.size) := word;
+            result.size := result.size + 1;
+            return result;
+        else
+            return result;
+        end if;
+    end function words_insert;
+
+    function get_id_of_word(
+        words : words_t;
+        word  : string (1 to 6)
+    ) return integer is
+    begin
+        for i in 0 to words.size - 1 loop
+            if words.data(i) = word then
+                return i;
+            end if;
+        end loop;
+        return -1;
+    end function get_id_of_word;
 end package body utils;
