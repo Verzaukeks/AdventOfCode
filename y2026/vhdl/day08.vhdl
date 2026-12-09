@@ -11,8 +11,27 @@ entity day08 is
 end entity day08;
 
 architecture sim of day08 is
-    type LONG is range 0 to 200000000000000;
-    constant OFFSET : long := 100000000000000;
+    subtype LONG is unsigned (63 downto 0);
+    constant OFFSET : long := x"00005AF3107A4000"; -- 100000000000000
+
+    function get_step_of(i : LONG; seed_length : natural) return LONG is
+        subtype WIDE is unsigned(127 downto 0);
+        variable d : WIDE;
+        variable n : WIDE;
+        variable x : WIDE;
+        variable y : WIDE;
+    begin
+        d := resize(i, d'length) - to_unsigned(seed_length, d'length);
+        n := resize(1 + 8 * (d - 1), n'length);
+        x := shift_left(to_unsigned(1, x'length), 64);
+        loop
+            y := shift_right(x + n / x, 1);
+            exit when y >= x;
+            x := y;
+        end loop;
+        return resize(shift_right(x - 1, 1) + 1, LONG'length);
+    end function;
+
 begin
     process
         variable i : integer;
@@ -24,6 +43,10 @@ begin
 
         variable generation : string (1 to 2026);
         variable gen_length : integer := 0;
+
+        variable big_i : long;
+        variable big_step : long;
+        variable big_prev_length : long;
 
         variable output_line : line;
     begin
@@ -57,6 +80,26 @@ begin
         write(output_line, generation(password_start to (password_start + password_length - 1)));
         writeline(output, output_line);
 
+        -- result_a2 <=
+        write(output_line, string'("Result (a2): "));
+
+        for big_i_offset in 0 to password_length - 1 loop
+            big_i := OFFSET + password_start + big_i_offset;
+
+            while big_i > gen_length loop
+                big_step := get_step_of(big_i, seed_length);
+
+                big_prev_length :=
+                    to_unsigned(seed_length, big_prev_length'length)
+                    + resize((big_step - 1) * big_step / 2, big_prev_length'length);
+
+                big_i := resize(2 * big_step - (big_i - big_prev_length), big_i'length);
+            end loop;
+
+            write(output_line, generation(to_integer(big_i)));
+        end loop;
+
+        writeline(output, output_line);
         finish;
     end process;
 end architecture sim;
