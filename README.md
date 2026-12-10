@@ -11,6 +11,7 @@
 | 7 | [Lava Flows](https://adventofcode.com/2026/day/7) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day07.vhdl#L222) |  |
 | 8 | [Word Pass](https://adventofcode.com/2026/day/8) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day08.vhdl#L69) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day08.vhdl#L83) |
 | 9 | [Peaceful Parlor](https://adventofcode.com/2026/day/9) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day09.vhdl#L69) |  |
+| 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) |  [<img src="general/vhdl.png" width="32" height="32"/>](y2026/vhdl/day10.vhdl#L35) |  |
 
 
 ## [Advent of Code 2025](https://adventofcode.com/2025/)
